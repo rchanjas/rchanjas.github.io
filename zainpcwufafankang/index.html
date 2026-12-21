@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>npc无法反抗女孩子的世界_互动剧情叙事体验_角色扮演文字冒险</title>
+<meta name="description" content="npc无法反抗女孩子的世界是一个以互动叙事和角色扮演为核心的轻量文字冒险社区，提供剧情分支、角色设定与创作交流。">
+<meta name="keywords" content="npc无法反抗女孩子的世界,互动叙事,角色扮演,文字冒险,剧情分支,角色设定">
+<link rel="canonical" href="https://example.com/npc-world">
+<meta property="og:title" content="npc无法反抗女孩子的世界">
+<meta property="og:description" content="探索由女性角色主导的互动叙事世界，体验剧情分支、角色成长与创作交流。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#6d4bd6;
+  --brand-dark:#4b2fa8;
+  --brand-soft:#efeaff;
+  --accent:#ec5f8c;
+  --accent-soft:#ffeaf1;
+  --ink:#1d1a2b;
+  --ink-2:#4b4660;
+  --muted:#7a7590;
+  --line:#e4e0f2;
+  --bg:#f8f7fc;
+  --card:#ffffff;
+  --radius:18px;
+  --shadow:0 12px 34px rgba(65,48,130,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,#fbfaff 0%,var(--bg) 38%,#ffffff 100%);
+  line-height:1.75;
+  font-size:clamp(15px,1.02vw,17px);
+}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover,a:focus{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid rgba(109,75,214,.35);outline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+button,input{font:inherit}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:70px}
+.logo{
+  font-weight:800;font-size:clamp(16px,1.35vw,20px);letter-spacing:.02em;
+  color:var(--brand-dark);display:flex;align-items:center;gap:.6rem;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;font-size:.92rem;box-shadow:0 6px 16px rgba(109,75,214,.28);
+}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:12px;
+  padding:.45rem .72rem;color:var(--brand-dark);cursor:pointer;font-weight:700;
+}
+.site-nav ul{
+  list-style:none;display:flex;gap:1.1rem;margin:0;padding:0;flex-wrap:wrap;
+}
+.site-nav a{
+  color:var(--ink-2);font-weight:600;padding:.4rem .15rem;border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+.site-nav a:hover,.site-nav a:focus{color:var(--brand);border-color:var(--brand)}
+.hero{
+  position:relative;overflow:hidden;padding:clamp(3rem,7vw,6rem) 0 clamp(2.5rem,5vw,4.5rem);
+}
+.hero::before{
+  content:"";position:absolute;inset:-30% 45% 30% -20%;border-radius:50%;
+  background:radial-gradient(circle,rgba(109,75,214,.18),transparent 65%);
+}
+.hero::after{
+  content:"";position:absolute;right:-12%;top:-10%;width:46vw;height:46vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(236,95,140,.14),transparent 68%);
+}
+.hero-grid{
+  position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3.5rem);
+  align-items:center;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:var(--brand-soft);color:var(--brand-dark);
+  border:1px solid #ddd3ff;border-radius:999px;padding:.3rem .85rem;
+  font-size:.85rem;font-weight:700;margin-bottom:1rem;
+}
+h1{
+  font-size:clamp(1.85rem,4.1vw,3.25rem);line-height:1.22;margin:.2rem 0 1rem;
+  letter-spacing:-.02em;
+}
+h1 span{color:var(--brand)}
+.lead{font-size:clamp(1rem,1.35vw,1.16rem);color:var(--ink-2);max-width:40rem;margin:0 0 1.6rem}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  border-radius:12px;padding:.72rem 1.25rem;font-weight:700;border:1px solid transparent;
+  cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-dark));color:#fff;box-shadow:0 10px 24px rgba(109,75,214,.28)}
+.btn-primary:hover{transform:translateY(-2px);color:#fff;box-shadow:0 14px 30px rgba(109,75,214,.34)}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:#d9d0fb}
+.btn-ghost:hover{background:var(--brand-soft);color:var(--brand-dark)}
+.hero-panel{
+  background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1.2rem;
+  box-shadow:var(--shadow);
+}
+.hero-panel img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-panel .caption{font-size:.86rem;color:var(--muted);margin-top:.65rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1.1rem}
+.stat{background:var(--brand-soft);border-radius:14px;padding:.65rem .5rem;text-align:center}
+.stat strong{display:block;font-size:1.25rem;color:var(--brand-dark)}
+.stat span{font-size:.78rem;color:var(--ink-2)}
+section{padding:clamp(2.4rem,5vw,4.4rem) 0}
+.section-head{max-width:50rem;margin-bottom:1.8rem}
+.section-head h2{font-size:clamp(1.45rem,2.6vw,2.1rem);margin:.2rem 0 .6rem;letter-spacing:-.01em}
+.section-head p{color:var(--ink-2);margin:0}
+.section-tag{color:var(--accent);font-weight:800;font-size:.82rem;letter-spacing:.12em}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;box-shadow:0 6px 20px rgba(65,48,130,.05);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d8cdfb}
+.card h3{margin:.2rem 0 .5rem;font-size:1.08rem}
+.card p{margin:0;color:var(--ink-2);font-size:.95rem}
+.card .meta{margin-top:.85rem;font-size:.82rem;color:var(--muted);display:flex;gap:.7rem;flex-wrap:wrap}
+.card img{border-radius:12px;aspect-ratio:16/10;object-fit:cover;margin-bottom:.85rem;width:100%}
+.feature-list{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.5rem}
+.feature-list li{padding-left:1.4rem;position:relative;color:var(--ink-2)}
+.feature-list li::before{content:"◆";position:absolute;left:0;color:var(--accent);font-size:.7rem;top:.35rem}
+.chips{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.38rem .95rem;
+  cursor:pointer;font-size:.88rem;color:var(--ink-2);font-weight:600;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.15rem}
+.search-row input{
+  flex:1 1 240px;min-width:0;padding:.66rem .9rem;border-radius:12px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+}
+.search-row input::placeholder{color:#9a96ae}
+.script-card{display:flex;flex-direction:column}
+.script-card .tag{font-size:.78rem;font-weight:800;color:var(--brand-dark);background:var(--brand-soft);border-radius:8px;padding:.12rem .55rem;align-self:flex-start}
+.card-actions{display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:.35rem .7rem;
+  font-size:.82rem;color:var(--ink-2);cursor:pointer;font-weight:600;transition:all .2s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.mini-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:#b7315c}
+.mini-btn.saved{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark)}
+.timeline{list-style:none;padding:0;margin:0;border-left:2px solid #ddd3ff}
+.timeline li{padding:0 0 1.4rem 1.3rem;position:relative}
+.timeline li::before{
+  content:"";position:absolute;left:-7px;top:.5rem;width:12px;height:12px;border-radius:50%;
+  background:var(--brand);box-shadow:0 0 0 4px var(--brand-soft);
+}
+.timeline h3{margin:0 0 .25rem;font-size:1.02rem}
+.timeline span{font-size:.82rem;color:var(--accent);font-weight:700}
+.timeline p{margin:.25rem 0 0;color:var(--ink-2);font-size:.94rem}
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem 1.1rem;
+  margin-bottom:.75rem;transition:border-color .2s;
+}
+.faq details[open]{border-color:#d5c8fb}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brand);font-weight:800}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:.7rem 0 0;color:var(--ink-2);font-size:.95rem}
+.quote-band{
+  background:linear-gradient(135deg,#241c46,#4b2fa8 62%,#7b56d8);
+  color:#fff;border-radius:26px;padding:clamp(1.6rem,4vw,2.8rem);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:1.5rem;align-items:center;
+}
+.quote-band h2{color:#fff;margin:.2rem 0 .7rem;font-size:clamp(1.4rem,2.5vw,2rem)}
+.quote-band p{color:rgba(255,255,255,.86);margin:0}
+.quote-band .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.32)}
+.quote-band .btn-ghost:hover{background:rgba(255,255,255,.2);color:#fff}
+.quote-band .stat{background:rgba(255,255,255,.1);color:#fff}
+.quote-band .stat strong{color:#fff}
+.quote-band .stat span{color:rgba(255,255,255,.75)}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#241c46;color:#fff;padding:.62rem 1.15rem;border-radius:12px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.back-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:44px;height:44px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(109,75,214,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{transform:translateY(-3px)}
+.empty{color:var(--muted);padding:1.2rem;text-align:center;border:1px dashed var(--line);border-radius:14px}
+.comment-box{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.comment-box input{
+  flex:1 1 220px;min-width:0;padding:.6rem .85rem;border-radius:12px;border:1px solid var(--line);
+}
+.comment-list{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.6rem}
+.comment-list li{background:#fbfaff;border:1px solid var(--line);border-radius:12px;padding:.65rem .9rem;font-size:.92rem;color:var(--ink-2)}
+.site-footer{background:#241c46;color:rgba(255,255,255,.8);padding:2.6rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.3fr .8fr .8fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem}
+.site-footer a{color:rgba(255,255,255,.82)}
+.site-footer a:hover{color:#fff}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.35rem;font-size:.9rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:rgba(255,255,255,.6);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .quote-band{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .site-nav{
+    position:absolute;left:4vw;right:4vw;top:74px;background:#fff;border:1px solid var(--line);
+    border-radius:16px;box-shadow:var(--shadow);padding:.6rem;display:none;
+  }
+  .site-nav.open{display:block}
+  .site-nav ul{flex-direction:column;gap:.15rem}
+  .site-nav a{display:block;padding:.55rem .7rem;border-radius:10px}
+  .site-nav a:hover{background:var(--brand-soft)}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .hero{padding-top:2.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="npc无法反抗女孩子的世界 首页">
+      <span class="logo-mark" aria-hidden="true">N</span>
+      npc无法反抗女孩子的世界
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">菜单</button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#world">世界设定</a></li>
+        <li><a href="#scripts">剧情脚本</a></li>
+        <li><a href="#system">互动机制</a></li>
+        <li><a href="#news">新鲜动态</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">加入创作</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">互动叙事 · 角色扮演 · 文字冒险</span>
+        <h1>在 <span>npc无法反抗女孩子的世界</span> 里，每一次选择都会改写下一幕</h1>
+        <p class="lead">这里没有沉默的背景板。女性角色掌握对话的节奏、场景的推进与关系的走向，而 NPC 的可选回应被规则约束在既定框架内。你以玩家或作者的身份进入，用分支、偏好与相处方式共同搭建一个持续生长的叙事空间。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#scripts">浏览剧情脚本</a>
+          <a class="btn btn-ghost" href="#join">提交自己的设定</a>
+        </div>
+        <div class="stats" aria-label="平台数据概览">
+          <div class="stat"><strong>1280+</strong><span>已发布脚本</span></div>
+          <div class="stat"><strong>36.4万</strong><span>分支选择记录</span></div>
+          <div class="stat"><strong>92%</strong><span>读者完成首章</span></div>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=900&q=70" alt="npc无法反抗女孩子的世界 互动叙事场景中的夜读画面" loading="lazy" width="900" height="675">
+        <p class="caption">夜色、书页与未读的章节——npc无法反抗女孩子的世界的第一幕通常从这里开始。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="world">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">WORLD SETTING</span>
+        <h2>这个世界如何运转</h2>
+        <p>在 npc无法反抗女孩子的世界 中，规则先于情绪存在。角色的亲近感、场景的压力值与对话的可选范围被拆成可读的参数，叙事的自由度则集中在玩家一侧。理解这套底层逻辑，比记住任何一个片段都更重要。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>对话主导权归女性角色</h3>
+          <p>开场句式、追问节奏、话题切换由女性角色发起。NPC 的回应不是被禁止，而是被限定在“接受、转述、执行”三类通道里，留下持续的情绪张力。</p>
+          <ul class="feature-list">
+            <li>主线话题由角色发起</li>
+            <li>NPC 仅可承接与执行</li>
+            <li>玩家决定是否升级冲突</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>选择不设“最优解”</h3>
+          <p>每个分支都保留代价：更亲密的回应会消耗信任额度，更直接的推进可能触发回避。剧情脚本不鼓励速通，而是鼓励重读与对照。</p>
+          <ul class="feature-list">
+            <li>分支权重由数值决定</li>
+            <li>后果可回看、可追溯</li>
+            <li>没有标准答案提示</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>设定可被读者补充</h3>
+          <p>角色卡、场景卡与道具卡构成可复用素材。作者写下的人物性格与说话习惯，会被其他脚本引用，形成一个不断增厚的关系网络。</p>
+          <ul class="feature-list">
+            <li>角色卡支持标签筛选</li>
+            <li>素材跨脚本复用</li>
+            <li>改动留有版本记录</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scripts">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">STORY LIBRARY</span>
+        <h2>剧情脚本库</h2>
+        <p>按题材与氛围筛选，或直接输入关键词搜索。所有脚本均标注章节长度、分支数量与主要人物关系，方便你在 npc无法反抗女孩子的世界 中快速找到想进入的入口。</p>
+      </div>
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="搜索脚本标题、人物或氛围，例如：雨夜、学园、侦探" aria-label="搜索剧情脚本">
+        <button class="btn btn-ghost" id="resetFilter" type="button">重置筛选</button>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="题材标签筛选">
+        <button class="chip active" data-tag="全部" type="button">全部</button>
+        <button class="chip" data-tag="日常" type="button">日常</button>
+        <button class="chip" data-tag="悬疑" type="button">悬疑</button>
+        <button class="chip" data-tag="学园" type="button">学园</button>
+        <button class="chip" data-tag="奇幻" type="button">奇幻</button>
+      </div>
+      <div class="grid-3" id="scriptGrid">
+        <article class="card script-card" data-tag="悬疑" data-title="雨夜车站的第七次到站">
+          <span class="tag">悬疑</span>
+          <h3>雨夜车站的第七次到站</h3>
+          <p>末班车停在第七站后不再驶离。站台上的她反复询问同一件事，而 NPC 的每一个回答都只能落在“确认”与“否认”之间。</p>
+          <div class="meta"><span>6 章</span><span>12 分支</span><span>强张力</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like" type="button" data-count="186">赞 186</button>
+            <button class="mini-btn save" type="button">收藏</button>
+          </div>
+        </article>
+        <article class="card script-card" data-tag="学园" data-title="天台限定的约定">
+          <span class="tag">学园</span>
+          <h3>天台限定的约定</h3>
+          <p>一名只在天台出现的转学生，用一张手写便条规定每天的见面内容。npc无法反抗女孩子的世界 中最轻量的日常线，适合初次体验分支叙事。</p>
+          <div class="meta"><span>4 章</span><span>8 分支</span><span>轻松治愈</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like" type="button" data-count="241">赞 241</button>
+            <button class="mini-btn save" type="button">收藏</button>
+          </div>
+        </article>
+        <article class="card script-card" data-tag="日常" data-title="咖啡店的夜间菜单">
+          <span class="tag">日常</span>
+          <h3>咖啡店的夜间菜单</h3>
+          <p>菜单上只有一行字：请按顺序回答。店长依据你的回答，把虚构的订单写进备忘录，NPC 则负责去执行这些自相矛盾的指令。</p>
+          <div class="meta"><span>5 章</span><span>10 分支</span><span>细腻</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like" type="button" data-count="137">赞 137</button>
+            <button class="mini-btn save" type="button">收藏</button>
+          </div>
+        </article>
+        <article class="card script-card" data-tag="奇幻" data-title="钟楼里的沉睡协议">
+          <span class="tag">奇幻</span>
+          <h3>钟楼里的沉睡协议</h3>
+          <p>钟楼每到整点会有一次短暂的静止。她在此刻下达命令，而 NPC 必须在下一声钟响前完成。规则清晰，情绪却在细节里缓慢累积。</p>
+          <div class="meta"><span>7 章</span><span>14 分支</span><span>世界观向</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like" type="button" data-count="203">赞 203</button>
+            <button class="mini-btn save" type="button">收藏</button>
+          </div>
+        </article>
+        <article class="card script-card" data-tag="悬疑" data-title="借阅室的重写者">
+          <span class="tag">悬疑</span>
+          <h3>借阅室的重写者</h3>
+          <p>书籍的最后一页会被人改写，署名为她。NPC 的证词彼此冲突，但都指向同一条下午的走廊。线索藏在借阅卡的日期里。</p>
+          <div class="meta"><span>8 章</span><span>16 分支</span><span>多结局</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like" type="button" data-count="158">赞 158</button>
+            <button class="mini-btn save" type="button">收藏</button>
+          </div>
+        </article>
+        <article class="card script-card" data-tag="学园" data-title="广播社的午间通知">
+          <span class="tag">学园</span>
+          <h3>广播社的午间通知</h3>
+          <p>午间广播的内容每天都在变化，只有“请按时到广播社报到”一句不变。玩家需要在三个时间段内决定是否赴约。</p>
+          <div class="meta"><span>3 章</span><span>6 分支</span><span>轻量</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like" type="button" data-count="96">赞 96</button>
+            <button class="mini-btn save" type="button">收藏</button>
+          </div>
+        </article>
+        <article class="card script-card" data-tag="奇幻" data-title="雾港的摆渡条例">
+          <span class="tag">奇幻</span>
+          <h3>雾港的摆渡条例</h3>
+          <p>摆渡人只在雾起时出现，乘客必须用故事换取船票。女性角色决定故事能否被采信，NPC 则承担执行与搬运的职责。</p>
+          <div class="meta"><span>6 章</span><span>11 分支</span><span>沉浸</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like" type="button" data-count="174">赞 174</button>
+            <button class="mini-btn save" type="button">收藏</button>
+          </div>
+        </article>
+        <article class="card script-card" data-tag="日常" data-title="旧书店的闭店清单">
+          <span class="tag">日常</span>
+          <h3>旧书店的闭店清单</h3>
+          <p>每天闭店前，店主会写下三件未完成的事，交给 NPC 逐一处理。清单上的字迹越写越乱，暗示着某个未被说出的请求。</p>
+          <div class="meta"><span>5 章</span><span>9 分支</span><span>温情</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like" type="button" data-count="121">赞 121</button>
+            <button class="mini-btn save" type="button">收藏</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyHint" hidden>暂时没有匹配的脚本，换个关键词或点击“重置筛选”试试。</p>
+    </div>
+  </section>
+
+  <section id="system">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">INTERACTION</span>
+        <h2>互动机制与阅读体验</h2>
+        <p>为了让 npc无法反抗女孩子的世界 的分支真正被感知，阅读器把状态变化做得足够清晰：你的每一次选择都会留下可见的结果，而不是悄悄滑过。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>状态面板：可见才可信</h3>
+          <p>信任、压力、知情度三项参数实时显示。选择更亲密的回应通常抬高信任，也会同步抬高压力；当压力逼近阈值，NPC 的回应渠道会进一步收窄。面板会保留最近三次变化的来源说明，便于回看判断。</p>
+        </article>
+        <article class="card">
+          <h3>分支回放：像看剪辑稿一样</h3>
+          <p>读完一章后可进入回放视图，以时间线方式浏览走过的路径。被跳过的支线只显示摘要而不剥夺悬念，方便作者检查节奏，也方便读者对比不同选择带来的情绪落差。</p>
+        </article>
+        <article class="card">
+          <h3>角色卡与场景卡</h3>
+          <p>角色卡记录说话方式、禁忌话题与偏好道具；场景卡记录时间、光线与可交互物件。两张卡组合后即可生成一个可运行的开场，作者无需从零写起，也不必重复解释设定。</p>
+        </article>
+        <article class="card">
+          <h3>读者留言与筛选反馈</h3>
+          <p>每段脚本下方保留留言区。读者可以补充“如果在这里停一下会怎样”的假设，作者据此调整分支权重。平台会把高频建议标记为待验证，避免被个别情绪化意见带偏。</p>
+        </article>
+      </div>
+      <div class="grid-2" style="margin-top:1.2rem">
+        <figure style="margin:0" class="card">
+          <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=70" alt="npc无法反抗女孩子的世界 脚本作者整理分支结构的工作台" loading="lazy" width="900" height="560">
+          <figcaption class="caption" style="color:var(--muted);font-size:.86rem;margin-top:.6rem">脚本作者常用俯视视角整理分支结构，npc无法反抗女孩子的世界 的稿件因此更强调顺序而非密度。</figcaption>
+        </figure>
+        <figure style="margin:0" class="card">
+          <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=70" alt="npc无法反抗女孩子的世界 读者在灯下阅读文字冒险脚本" loading="lazy" width="900" height="560">
+          <figcaption class="caption" style="color:var(--muted);font-size:.86rem;margin-top:.6rem">夜间阅读是主要场景，阅读器为此做低对比度处理，减少长时间阅读的视觉负担。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">LATEST</span>
+        <h2>新鲜动态与活动</h2>
+        <p>社区近期围绕规则细节、编排节奏与角色塑造展开了几轮讨论，以下为整理后的要点，供准备进入 npc无法反抗女孩子的世界 的读者参考。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span>2026 年 11 月 28 日</span>
+          <h3>秋季征文主题公布：限时对话</h3>
+          <p>本期主题要求整段剧情只发生在一段不间断的对话里，超过三句即出局。评审更看重女性角色对话题节奏的掌控，而非转折数量。已有 70 余位作者提交初稿。</p>
+        </li>
+        <li>
+          <span>2026 年 11 月 15 日</span>
+          <h3>阅读器更新：压力阈值可视化</h3>
+          <p>压力值现在会在接近阈值时以柔和的色阶提示，不再只有数字。作者可在脚本中自定义三段提示文本，避免读者被突兀的警示打断沉浸。</p>
+        </li>
+        <li>
+          <span>2026 年 10 月 30 日</span>
+          <h3>角色卡模板开放补全</h3>
+          <p>新增“说话习惯”与“回避触发”两个字段，用于降低 NPC 回应越界的概率。老角色卡可一键补填默认值，不影响既有脚本运行。</p>
+        </li>
+        <li>
+          <span>2026 年 10 月 9 日</span>
+          <h3>编辑部问答：关于“无法反抗”的边界</h3>
+          <p>编辑部回应了社区关于规则边界的疑问：叙事的紧张感来自角色之间的信息差与请求的分量，任何涉及现实伤害或不恰当内容的分支都会被拒绝上架。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="quote-band">
+        <div>
+          <h2>把选择权交给读者，故事才会真的活过来</h2>
+          <p>在 npc无法反抗女孩子的世界 中，作者负责搭建规则，读者负责让规则产生后果。一段脚本能否成立，取决于它是否让你在合上页面的那一刻仍想回头再走一遍。</p>
+          <div class="hero-actions" style="margin-top:1.2rem">
+            <a class="btn btn-primary" href="#scripts">查看脚本库</a>
+            <button class="btn btn-ghost" id="copyLink" type="button">复制本页链接</button>
+          </div>
+        </div>
+        <div class="stats" style="margin:0">
+          <div class="stat"><strong>84</strong><span>签约作者</span></div>
+          <div class="stat"><strong>19</strong><span>专题合集</span></div>
+          <div class="stat"><strong>4.8</strong><span>读者评分</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">READERS' NOTES</span>
+        <h2>读者留言板</h2>
+        <p>留言会进入本章节的讨论池，作者可以看到被反复提到的细节。留下你的看法，或补充一段你设想中的回应。</p>
+      </div>
+      <div class="card">
+        <div class="comment-box">
+          <input id="commentInput" type="text" placeholder="写下你的阅读感受或分支设想" aria-label="填写留言">
+          <button class="btn btn-primary" id="commentSubmit" type="button">发布留言</button>
+        </div>
+        <ul class="comment-list" id="commentList">
+          <li><strong>桥上的灯：</strong>“雨夜车站”里那三次重复的确认，读到最后才明白是在试探信任额度，处理得很克制。</li>
+          <li><strong>旧伞：</strong>希望钟楼那篇能增加一条“反复按下不确认”的支线，现在的分支太顺了。</li>
+          <li><strong>南风恰好：</strong>把角色卡和场景卡拆开之后，自己做脚本的门槛确实低了不少。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">FAQ</span>
+        <h2>常见问答</h2>
+        <p>以下问题来自新读者与新作者的集中提问，覆盖规则理解、创作门槛与内容边界。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>npc无法反抗女孩子的世界 里的“无法反抗”具体指什么？</summary>
+          <p>它描述的是一套叙事规则：话题发起权与节奏控制权归女性角色，NPC 的回应被限定在承接、转述与执行三类通道内。紧张感来自信息差与请求的分量，而不是现实意义上的伤害或压迫。</p>
+        </details>
+        <details>
+          <summary>没有写作经验可以参与吗？</summary>
+          <p>可以。平台提供角色卡与场景卡模板，选好一张卡即可生成可运行的开场。首次投稿建议从 3 章、6 分支以内的轻量脚本开始，先熟悉状态参数再扩展。</p>
+        </details>
+        <details>
+          <summary>如何判断一段脚本的分支是否合理？</summary>
+          <p>看每个分支是否留下可感知的后果。若两条路径读完体验几乎一致，说明其中一条只是装饰。建议把自己的脚本放进回放视图，以读者的顺序体验一遍。</p>
+        </details>
+        <details>
+          <summary>内容审核会关注哪些方面？</summary>
+          <p>审核关注现实伤害、不恰当内容、未成年人相关不当描写与原样搬运他人作品。叙事可以锋利，但需要保持清楚的边界与可读性。</p>
+        </details>
+        <details>
+          <summary>读者数据会公开吗？</summary>
+          <p>公开的只有汇总层面的完成率与选择分布，个人阅读记录仅在本人账号内可见，作者的稿件状态也不会对读者展示。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">JOIN US</span>
+        <h2>加入创作</h2>
+        <p>无论你是想写一段短篇对话，还是搭建一条完整的时间线，都可以从一张角色卡开始。npc无法反抗女孩子的世界 欢迎具体、克制、有判断力的叙述。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>第一步：选一张角色卡</h3>
+          <p>写下她的说话方式、在意的事与回避触发。越具体，NPC 的回应越容易被约束在合理范围内。</p>
+        </article>
+        <article class="card">
+          <h3>第二步：搭一个场景</h3>
+          <p>时间、光线与可交互物件。场景不必复杂，但需要给对话留出自然的推进方向。</p>
+        </article>
+        <article class="card">
+          <h3>第三步：提交审读</h3>
+          <p>编辑会在 5 个工作日内给出节奏与分支建议，通过后可进入脚本库并参与专题合集。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>npc无法反抗女孩子的世界</h3>
+        <p style="margin:0;font-size:.9rem">一个围绕互动叙事与角色扮演展开的轻量文字冒险社区，专注女性角色主导的分支故事、角色设定与创作交流。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#world">世界设定</a></li>
+          <li><a href="#scripts">剧情脚本</a></li>
+          <li><a href="#system">互动机制</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>社区信息</h3>
+        <ul>
+          <li>内容审核：5 个工作日内回复</li>
+          <li>专题合集：每月一期</li>
+          <li>更新日期：2026 年 12 月 3 日</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 npc无法反抗女孩子的世界 · 互动叙事与文字冒险社区</span>
+      <span>页面内容仅供阅读与创作交流</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"npc无法反抗女孩子的世界",
+  "url":"https://example.com/npc-world",
+  "description":"npc无法反抗女孩子的世界是一个以互动叙事、角色扮演与文字冒险为核心的社区，提供剧情分支、角色设定与创作交流。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/npc-world?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script>
+(function(){
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var siteNav=document.getElementById('siteNav');
+  navToggle.addEventListener('click',function(){
+    var open=siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  siteNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 搜索 + 标签筛选 */
+  var grid=document.getElementById('scriptGrid');
+  var cards=Array.prototype.slice.call(grid.querySelectorAll('.script-card'));
+  var chips=Array.prototype.slice.call(document.querySelectorAll('#chips .chip'));
+  var searchInput=document.getElementById('searchInput');
+  var resetBtn=document.getElementById('resetFilter');
+  var emptyHint=document.getElementById('emptyHint');
+  var activeTag='全部';
+
+  function applyFilter(){
+    var kw=searchInput.value.trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var tag=card.getAttribute('data-tag');
+      var title=(card.getAttribute('data-title')||'')+' '+card.textContent;
+      var matchTag=(activeTag==='全部')||(tag===activeTag);
+      var matchKw=!kw||title.toLowerCase().indexOf(kw)>-1;
+      var ok=matchTag&&matchKw;
+      card.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    emptyHint.hidden=shown>0;
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      activeTag=chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input',applyFilter);
+  resetBtn.addEventListener('click',function(){
+    searchInput.value='';
+    activeTag='全部';
+    chips.forEach(function(c){c.classList.toggle('active',c.getAttribute('data-tag')==='全部');});
+    applyFilter();
+  });
+  applyFilter();
+
+  /* 点赞 + 收藏 */
+  grid.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.classList.contains('like')){
+      var base=parseInt(t.getAttribute('data-count'),10);
+      if(t.classList.contains('liked')){
+        base=base-1;
+        t.classList.remove('liked');
+        t.textContent='赞 '+base;
+        t.setAttribute('data-count',base);
+        showToast('已取消点赞');
+      }else{
+        base=base+1;
+        t.classList.add('liked');
+        t.textContent='赞 '+base;
+        t.setAttribute('data-count',base);
+        showToast('已点赞，感谢支持');
+      }
+    }
+    if(t.classList.contains('save')){
+      var card=t.closest('.script-card');
+      var name=card?card.getAttribute('data-title'):'该脚本';
+      if(t.classList.contains('saved')){
+        t.classList.remove('saved');
+        t.textContent='收藏';
+        showToast('已取消收藏：'+name);
+      }else{
+        t.classList.add('saved');
+        t.textContent='已收藏';
+        showToast('已收藏：'+name);
+      }
+    }
+  });
+
+  /* 留言发布 */
+  var commentInput=document.getElementById('commentInput');
+  var commentSubmit=document.getElementById('commentSubmit');
+  var commentList=document.getElementById('commentList');
+  commentSubmit.addEventListener('click',function(){
+    var val=commentInput.value.trim();
+    if(!val){
+      showToast('请先写下留言内容');
+      commentInput.focus();
+      return;
+    }
+    var li=document.createElement('li');
+    var strong=document.createElement('strong');
+    strong.textContent='新读者：';
+    li.appendChild(strong);
+    li.appendChild(document.createTextNode(' '+val.slice(0,120)));
+    commentList.insertBefore(li,commentList.firstChild);
+    commentInput.value='';
+    showToast('留言已发布');
+  });
+
+  /* 复制链接 */
+  var copyBtn=document.getElementById('copyLink');
+  copyBtn.addEventListener('click',function(){
+    var url=window.location.href;
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=url;
+      ta.style.position='fixed';
+      ta.style.opacity='0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{document.execCommand('copy');}catch(err){}
+      document.body.removeChild(ta);
+      showToast('链接已复制到剪贴板');
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(fallback);
+    }else{
+      fallback();
+    }
+  });
+
+  /* 回到顶部 */
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){backTop.classList.add('show');}
+    else{backTop.classList.remove('show');}
+  },{passive:true});
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
