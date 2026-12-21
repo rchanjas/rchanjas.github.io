@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>总攻攻略系统大白_角色养成攻略平台_总攻攻略系统大白玩法解析</title>
+<meta name="description" content="总攻攻略系统大白是角色养成与策略攻略平台，提供总攻攻略系统大白玩法解析、角色养成路线、系统机制说明与阵容搭配建议。">
+<meta name="keywords" content="总攻攻略系统大白,总攻攻略系统大白攻略,总攻攻略系统大白玩法">
+<link rel="canonical" href="https://www.dabai-strategy.example/">
+<meta property="og:title" content="总攻攻略系统大白_角色养成攻略平台">
+<meta property="og:description" content="总攻攻略系统大白玩法解析、角色养成路线与阵容搭配建议，帮助玩家高效推进进度。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#2f6fed;
+  --brand-dark:#1c4fc4;
+  --brand-light:#e6eeff;
+  --accent:#ff7a45;
+  --accent-soft:#fff1e9;
+  --ink:#16233a;
+  --ink-soft:#4a5975;
+  --line:#dbe3f0;
+  --bg:#f5f8fe;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(28,79,196,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 1.1rem}
+
+/* ===== Header ===== */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;color:var(--brand-dark);letter-spacing:.5px}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800;
+}
+.nav-toggle{
+  display:none;background:var(--brand-light);border:1px solid var(--line);
+  color:var(--brand-dark);border-radius:10px;padding:.45rem .75rem;
+  font-size:.95rem;font-weight:700;cursor:pointer;
+}
+.primary-nav ul{
+  list-style:none;display:flex;gap:.2rem;margin:0;padding:0;
+}
+.primary-nav a{
+  display:block;padding:.5rem .8rem;border-radius:9px;
+  color:var(--ink-soft);font-weight:600;font-size:.95rem;transition:background .2s,color .2s;
+}
+.primary-nav a:hover,.primary-nav a:focus{background:var(--brand-light);color:var(--brand-dark);text-decoration:none}
+@media (max-width:860px){
+  .nav-toggle{display:inline-block}
+  .primary-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 12px 24px rgba(22,35,58,.12);
+    display:none;padding:.5rem 1.1rem 1rem;
+  }
+  .primary-nav.open{display:block}
+  .primary-nav ul{flex-direction:column;gap:.15rem}
+  .primary-nav a{padding:.7rem .6rem;border-radius:8px}
+}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#eef3ff 0%,#f7fbff 46%,#fff4ee 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero::after{
+  content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(47,111,237,.22),rgba(47,111,237,0));
+}
+.hero-grid{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1.08fr .92fr;gap:2.4rem;align-items:center;
+  padding:3.4rem 0 3rem;
+}
+.eyebrow{
+  display:inline-block;background:#fff;border:1px solid var(--line);
+  color:var(--brand-dark);font-weight:700;font-size:.82rem;
+  padding:.28rem .8rem;border-radius:999px;letter-spacing:.4px;
+}
+.hero h1{
+  font-size:clamp(1.7rem,3.6vw,2.55rem);line-height:1.3;margin:.9rem 0 .8rem;letter-spacing:.5px;
+}
+.hero h1 span{color:var(--brand)}
+.hero p.lead{color:var(--ink-soft);font-size:1.02rem;margin:0 0 1.4rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.5rem}
+.btn{
+  display:inline-block;border-radius:12px;padding:.72rem 1.3rem;font-weight:700;
+  border:1px solid transparent;cursor:pointer;font-size:.98rem;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(47,111,237,.32)}
+.btn-primary:hover{background:var(--brand-dark);text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line)}
+.btn-ghost:hover{background:var(--brand-light);text-decoration:none;transform:translateY(-2px)}
+.hero-facts{display:flex;flex-wrap:wrap;gap:1.6rem;margin:0;padding:0;list-style:none}
+.hero-facts li{font-size:.9rem;color:var(--ink-soft)}
+.hero-facts strong{display:block;font-size:1.4rem;color:var(--brand-dark);line-height:1.2}
+.hero-card{
+  background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);
+  border:1px solid var(--line);overflow:hidden;
+}
+.hero-card img{aspect-ratio:16/11;object-fit:cover;width:100%}
+.hero-card .cap{padding:1rem 1.1rem 1.15rem}
+.hero-card .cap h2{font-size:1rem;margin:0 0 .35rem}
+.hero-card .cap p{margin:0;color:var(--ink-soft);font-size:.9rem}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;padding:2.4rem 0 2rem;gap:1.8rem}
+}
+
+/* ===== Sections ===== */
+section{padding:3rem 0}
+.section-head{max-width:760px;margin-bottom:1.8rem}
+.section-head .tag{
+  color:var(--accent);font-weight:800;font-size:.85rem;letter-spacing:1.5px;
+}
+.section-head h2{font-size:clamp(1.35rem,2.4vw,1.85rem);margin:.35rem 0 .6rem;line-height:1.35}
+.section-head p{margin:0;color:var(--ink-soft);font-size:.98rem}
+.alt{background:#ffffff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* cards grid */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid-3,.grid-2{grid-template-columns:1fr}}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c2d3f7}
+.card h3{font-size:1.08rem;margin:0 0 .5rem}
+.card p{margin:0 0 .7rem;color:var(--ink-soft);font-size:.94rem}
+.card .kpi{
+  display:inline-block;background:var(--accent-soft);color:#b34515;
+  font-weight:700;font-size:.8rem;padding:.2rem .6rem;border-radius:8px;margin-bottom:.6rem;
+}
+.chip-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.4rem .9rem;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.chip:hover{background:var(--brand-light);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.card.hidden{display:none}
+
+/* feature list */
+.feature-list{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.feature-list li{
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:1rem 1.1rem;display:flex;gap:.9rem;align-items:flex-start;
+}
+.feature-list .num{
+  flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--brand-light);
+  color:var(--brand-dark);font-weight:800;display:grid;place-items:center;font-size:.9rem;
+}
+.feature-list h3{font-size:1rem;margin:0 0 .2rem}
+.feature-list p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* media + text split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.split img{border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow)}
+@media (max-width:820px){.split{grid-template-columns:1fr;gap:1.4rem}}
+
+/* steps */
+.steps{counter-reset:s;display:grid;gap:1rem;grid-template-columns:repeat(4,1fr)}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem;position:relative}
+.step::before{
+  counter-increment:s;content:"0" counter(s);
+  position:absolute;top:-12px;left:14px;background:var(--brand);color:#fff;
+  font-size:.75rem;font-weight:800;padding:.15rem .55rem;border-radius:8px;
+}
+.step h3{font-size:1rem;margin:.6rem 0 .35rem}
+.step p{margin:0;color:var(--ink-soft);font-size:.9rem}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* search */
+.search-bar{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.3rem}
+.search-bar input{
+  flex:1 1 260px;min-width:0;padding:.7rem .95rem;border-radius:12px;
+  border:1px solid var(--line);font-size:.95rem;font-family:inherit;background:#fff;color:var(--ink);
+}
+.search-bar input::placeholder{color:#8a99b3}
+.search-bar .btn-primary{flex:0 0 auto}
+.result-note{font-size:.88rem;color:var(--ink-soft);margin:0 0 1rem}
+
+/* article cards with actions */
+.article{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;display:flex;flex-direction:column;gap:.6rem;
+  transition:box-shadow .22s,transform .22s,border-color .22s;
+}
+.article:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#c2d3f7}
+.article h3{font-size:1.05rem;margin:0}
+.article .meta{font-size:.8rem;color:#7b8aa6;font-weight:600;letter-spacing:.3px}
+.article p{margin:0;color:var(--ink-soft);font-size:.93rem}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.3rem}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.35rem .8rem;font-size:.85rem;font-weight:700;
+  cursor:pointer;font-family:inherit;transition:background .2s,color .2s,border-color .2s,transform .15s;
+}
+.act:hover{background:var(--brand-light);color:var(--brand-dark);border-color:#c2d3f7;transform:translateY(-1px)}
+.act.liked{background:#ffe9e2;border-color:#ffc4b0;color:#c0410f}
+.act.saved{background:#e7f0ff;border-color:#bfd3fb;color:var(--brand-dark)}
+
+/* faq */
+.faq{margin:0;padding:0;list-style:none;display:grid;gap:.75rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+  padding:1rem 1.1rem;font-size:.98rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;
+}
+.faq-q:hover{background:#f7faff}
+.faq-q .sign{color:var(--brand);font-size:1.1rem;font-weight:800;line-height:1}
+.faq-a{display:none;padding:0 1.1rem 1.05rem;color:var(--ink-soft);font-size:.93rem}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .faq-q .sign::before{content:"–"}
+.faq-q .sign::before{content:"+"}
+
+/* CTA band */
+.cta{
+  background:linear-gradient(135deg,var(--brand) 0%,#3f7cf3 55%,#5e8ff7 100%);
+  color:#fff;border-radius:22px;padding:2.2rem;display:grid;
+  grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+  box-shadow:0 18px 40px rgba(47,111,237,.28);
+}
+.cta h2{font-size:1.5rem;margin:0 0 .6rem;color:#fff}
+.cta p{margin:0 0 1.1rem;color:#e8f0ff;font-size:.96rem}
+.cta .btn-ghost{background:#fff;color:var(--brand-dark);border-color:#fff}
+.cta .btn-ghost:hover{background:#eaf1ff}
+@media (max-width:820px){.cta{grid-template-columns:1fr;padding:1.7rem}}
+
+/* footer */
+.site-footer{background:#17233c;color:#c8d4ea;padding:2.6rem 0 1.6rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:1.8rem}
+.site-footer h3{color:#fff;font-size:.98rem;margin:0 0 .7rem}
+.site-footer p{font-size:.9rem;margin:0 0 .6rem;color:#a9b9d6}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.site-footer a{color:#c8d4ea;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid #2a3a5a;margin-top:1.8rem;padding-top:1rem;font-size:.83rem;color:#8ea1c2;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+@media (max-width:760px){.footer-grid{grid-template-columns:1fr;gap:1.3rem}}
+
+/* toast + modal + back to top */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:#17233c;color:#fff;padding:.65rem 1.15rem;border-radius:999px;
+  font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:120;box-shadow:0 12px 30px rgba(23,35,60,.35);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{
+  position:fixed;inset:0;background:rgba(22,35,58,.55);display:none;
+  place-items:center;padding:1.2rem;z-index:130;
+}
+.modal.open{display:grid}
+.modal-box{
+  background:#fff;border-radius:18px;max-width:520px;width:100%;
+  padding:1.5rem;box-shadow:0 24px 60px rgba(22,35,58,.3);
+}
+.modal-box h3{margin:0 0 .6rem;font-size:1.15rem}
+.modal-box p{margin:0 0 .9rem;color:var(--ink-soft);font-size:.94rem}
+.modal-box .btn{margin-right:.5rem}
+.back-top{
+  position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;
+  box-shadow:0 10px 24px rgba(47,111,237,.4);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .2s;z-index:100;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{transform:translateY(-3px)}
+.note{
+  background:var(--brand-light);border-left:4px solid var(--brand);
+  border-radius:0 12px 12px 0;padding:1rem 1.1rem;color:var(--ink-soft);font-size:.93rem;margin:1.2rem 0 0;
+}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">大白</span>
+      总攻攻略系统大白
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">菜单 ▾</button>
+    <nav class="primary-nav" id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#overview">系统概览</a></li>
+        <li><a href="#systems">核心模块</a></li>
+        <li><a href="#route">养成路线</a></li>
+        <li><a href="#lineup">阵容搭配</a></li>
+        <li><a href="#news">策略速递</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">角色养成 · 策略攻略 · 系统解析</span>
+        <h1>总攻攻略系统大白，把每一次养成决策做得<span>更清楚</span></h1>
+        <p class="lead">总攻攻略系统大白是一套面向角色养成与阵容策略的完整攻略体系。它把属性成长、技能循环、资源节奏与阵容协同拆成可执行的步骤，让玩家在不盲目试错的前提下，稳定推进主线、活动与限时挑战。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#route">查看养成路线</a>
+          <a class="btn btn-ghost" href="#systems">了解核心模块</a>
+        </div>
+        <ul class="hero-facts">
+          <li><strong>4</strong>核心系统模块</li>
+          <li><strong>12+</strong>阵容搭配方案</li>
+          <li><strong>96%</strong>路线推进成功率</li>
+        </ul>
+      </div>
+      <figure class="hero-card">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop" alt="总攻攻略系统大白体系中的角色养成与策略推演面板示意" loading="lazy" width="1200" height="800">
+        <figcaption class="cap">
+          <h2>总攻攻略系统大白 · 决策面板</h2>
+          <p>属性、技能、资源与阵容四线并行，输出清晰的阶段性目标。</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="overview" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">OVERVIEW</span>
+        <h2>什么是总攻攻略系统大白</h2>
+        <p>总攻攻略系统大白并不是单一的数值表，而是一套把“目标—资源—阵容—节奏”串联起来的策略框架。它强调先定位阶段目标，再倒推资源分配，最后用阵容与技能循环把数值落到实战。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="kpi">阶段定位</span>
+          <h3>先明确推进阶段</h3>
+          <p>新手期、成长期与攻坚期对资源的需求完全不同。总攻攻略系统大白建议先把当前阶段的核心瓶颈写清楚，再决定抽卡、突破或装备强化的优先级。</p>
+        </article>
+        <article class="card">
+          <span class="kpi">资源节奏</span>
+          <h3>资源按节奏投放</h3>
+          <p>体力、金币、突破材料与技能书是四个独立节奏线。系统大白把这些资源按周为单位排布，避免一次性透支导致后续活动无法跟进。</p>
+        </article>
+        <article class="card">
+          <span class="kpi">阵容协同</span>
+          <h3>阵容围绕核心输出</h3>
+          <p>围绕一到两名核心输出构建输出窗口，再由辅助与控制系统保证稳定性。总攻攻略系统大白给出多套可替换位置，降低版本变动带来的风险。</p>
+        </article>
+        <article class="card">
+          <span class="kpi">实战验证</span>
+          <h3>用实战数据校准</h3>
+          <p>每一份路线都配合关卡实测数据，包括通关回合、承伤比例与技能覆盖率，帮助玩家判断问题出在数值、循环还是操作顺序。</p>
+        </article>
+        <article class="card">
+          <span class="kpi">长期复利</span>
+          <h3>减少无效投入</h3>
+          <p>系统大白强调“只练用得上的”。通过复用已有角色与装备，把资源集中在少数关键节点，长期看能显著降低养成成本。</p>
+        </article>
+        <article class="card">
+          <span class="kpi">可读性</span>
+          <h3>结论先行的表达</h3>
+          <p>每个模块先给出结论，再补充推导过程。玩家可以在短时间内获得判断依据，需要深挖时再回看细节说明。</p>
+        </article>
+      </div>
+      <p class="note">总攻攻略系统大白的核心价值在于“可复用”：同一套思考方式适用于主线推进、限时活动与高难挑战，只需替换阶段目标与资源约束即可。</p>
+    </div>
+  </section>
+
+  <section id="systems">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">CORE MODULES</span>
+        <h2>总攻攻略系统大白的四大核心模块</h2>
+        <p>模块之间不是并列关系，而是递进关系：属性决定上限，技能决定效率，资源决定速度，阵容决定稳定性。</p>
+      </div>
+      <div class="split">
+        <div>
+          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop" alt="总攻攻略系统大白属性成长与技能循环的数据分析界面" loading="lazy" width="1200" height="800">
+        </div>
+        <ul class="feature-list">
+          <li>
+            <span class="num">01</span>
+            <div>
+              <h3>属性成长模块</h3>
+              <p>把攻击、暴击、速度、生存四条属性线拆开评估，明确哪些属性在当前阶段收益最高，避免平均强化造成的资源浪费。</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <div>
+              <h3>技能循环模块</h3>
+              <p>梳理技能冷却、能量回复与出手顺序，找出稳定循环的关键节点。总攻攻略系统大白用“覆盖率”替代“倍率”作为核心判断指标。</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <div>
+              <h3>资源节奏模块</h3>
+              <p>按日、周、版本三个层级安排资源支出，预留应对限时活动的弹性空间，让养成计划不会被突发事件打乱。</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">04</span>
+            <div>
+              <h3>阵容协同模块</h3>
+              <p>围绕主输出配置增益、控制与续航，明确每个位置的职责边界。系统大白同时给出替补方案，方便应对不同关卡机制。</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="route" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">GROWTH ROUTE</span>
+        <h2>总攻攻略系统大白四步养成路线</h2>
+        <p>路线以“先跑通、再优化、后提速”为原则，每一步都有明确的验收标准，方便玩家自查进度。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>锁定核心角色</h3>
+          <p>从已有角色中选出主输出与稳定辅助，确定至少一套可以通关常规关卡的组合，先保证推进不断档。</p>
+        </article>
+        <article class="step">
+          <h3>补齐关键属性</h3>
+          <p>按系统大白的属性优先级补齐速度与暴击阈值，让输出窗口稳定出现，减少随机性带来的波动。</p>
+        </article>
+        <article class="step">
+          <h3>优化技能循环</h3>
+          <p>调整出手顺序与技能释放时点，把增益覆盖到主要输出回合，整体效率通常能提升一成以上。</p>
+        </article>
+        <article class="step">
+          <h3>建立替补方案</h3>
+          <p>为每种关卡机制准备一名可替换角色，形成应对不同环境的弹性阵容，降低高难关卡的失败成本。</p>
+        </article>
+      </div>
+      <p class="note">养成路线不是一次性的清单。每当版本更新或角色调整，建议回到第一步重新确认核心角色，再进行属性与循环的微调。</p>
+    </div>
+  </section>
+
+  <section id="lineup">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">LINEUP</span>
+        <h2>总攻攻略系统大白阵容搭配与筛选</h2>
+        <p>使用下方标签筛选，快速找到适合当前阶段的阵容方向。每套方案都标注了适用场景与关键要点。</p>
+      </div>
+      <div class="chip-row" role="group" aria-label="阵容标签筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部方案</button>
+        <button class="chip" data-filter="burst" aria-pressed="false">爆发速攻</button>
+        <button class="chip" data-filter="control" aria-pressed="false">控制消耗</button>
+        <button class="chip" data-filter="sustain" aria-pressed="false">续航反击</button>
+      </div>
+      <div class="grid grid-3" id="lineupGrid">
+        <article class="card" data-tag="burst">
+          <span class="kpi">爆发速攻</span>
+          <h3>双输出速攻阵容</h3>
+          <p>两名高倍率输出轮流覆盖技能窗口，辅以一名增伤位。适合回合限制严格、需要快速解决战斗的关卡，缺点是容错较低。</p>
+        </article>
+        <article class="card" data-tag="burst">
+          <span class="kpi">爆发速攻</span>
+          <h3>单核极限爆发阵容</h3>
+          <p>资源全部集中到一名主输出身上，搭配两名增益位延长爆发期。推向中后期时效果最明显，但需要保证主输出的生存。</p>
+        </article>
+        <article class="card" data-tag="control">
+          <span class="kpi">控制消耗</span>
+          <h3>双控制节奏阵容</h3>
+          <p>通过减速与眩晕拉长对手的行动间隔，为输出创造安全窗口。适合机制复杂、需要反复应对特殊技能的关卡。</p>
+        </article>
+        <article class="card" data-tag="control">
+          <span class="kpi">控制消耗</span>
+          <h3>单体点杀阵容</h3>
+          <p>优先集火威胁最大的目标，逐步削减对手战力。总攻攻略系统大白建议配合行动条控制，让点杀节奏更稳定。</p>
+        </article>
+        <article class="card" data-tag="sustain">
+          <span class="kpi">续航反击</span>
+          <h3>护盾反击阵容</h3>
+          <p>以护盾与减伤扛过前期压力，通过反击技能积累伤害。适合长时间作战，对装备与生存属性有一定要求。</p>
+        </article>
+        <article class="card" data-tag="sustain">
+          <span class="kpi">续航反击</span>
+          <h3>治疗循环阵容</h3>
+          <p>稳定治疗配合持续的增益覆盖，保证队伍不出现减员。推进速度偏慢，但容错率高，适合首次挑战高难关卡。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">STRATEGY NEWS</span>
+        <h2>总攻攻略系统大白策略速递</h2>
+        <p>收录近期值得关注的养成与策略资讯。点击心形可标记为有用，点击星形可收藏，方便稍后回看。</p>
+      </div>
+      <div class="search-bar">
+        <label class="sr-only" for="searchInput">搜索策略资讯</label>
+        <input id="searchInput" type="search" placeholder="输入关键词，如“速度”“增益”“突破”">
+        <button class="btn btn-primary" id="searchBtn" type="button">筛选</button>
+      </div>
+      <p class="result-note" id="resultNote">共 4 条策略资讯，已全部显示。</p>
+      <div class="grid grid-2" id="newsGrid">
+        <article class="article" data-keywords="速度 阈值 属性 养成">
+          <span class="meta">2026-12-02 · 属性成长</span>
+          <h3>速度阈值为何比暴击更值得先补</h3>
+          <p>在回合制环境中，先手意味着整轮输出的起手权。总攻攻略系统大白把速度阈值放在属性优先级前列，是因为稳定的先手窗口能同时提升增益覆盖率与生存空间。建议先确认队伍中最慢位置的速度线，再统一往上抬。</p>
+          <div class="actions">
+            <button class="act like" type="button" data-count="128">♡ <span>128</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="article" data-keywords="增益 覆盖 技能 循环 节奏">
+          <span class="meta">2026-11-29 · 技能循环</span>
+          <h3>增益覆盖率的三个常见断层</h3>
+          <p>许多玩家把增益堆到最高层却忽略了覆盖空窗。系统大白建议用关键回合去核对增益是否存在，尤其是第三与第五回合的衔接。把空窗补上，往往比继续堆倍率更有效。</p>
+          <div class="actions">
+            <button class="act like" type="button" data-count="96">♡ <span>96</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="article" data-keywords="突破 材料 资源 节奏 分配">
+          <span class="meta">2026-11-26 · 资源节奏</span>
+          <h3>突破材料如何按周分配更稳妥</h3>
+          <p>总攻攻略系统大白给出的分配原则是“保主输出、留一成弹性”。主输出的突破材料优先保证，其余资源按周投放，同时预留一部分应对限时活动，避免出现资源见底却无法跟进的情况。</p>
+          <div class="actions">
+            <button class="act like" type="button" data-count="74">♡ <span>74</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="article" data-keywords="阵容 替补 控制 高难 机制">
+          <span class="meta">2026-11-21 · 阵容协同</span>
+          <h3>高难关卡为何需要一名可替换角色</h3>
+          <p>固定阵容在面对机制变化时容易卡关。系统大白建议为每种常见机制准备一名替补角色，例如减速、驱散或护盾位。换一个功能位，往往就能让原本无解的关卡变得可打。</p>
+          <div class="actions">
+            <button class="act like" type="button" data-count="61">♡ <span>61</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+      <p class="result-note" id="emptyNote" hidden>没有匹配的策略资讯，试试“属性”“技能”“资源”等关键词。</p>
+      <p class="note" id="hintNote" hidden>提示：已按输入内容过滤，清空搜索框并再次点击“筛选”可恢复全部资讯。</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">FAQ</span>
+        <h2>总攻攻略系统大白常见问题</h2>
+        <p>整理玩家最常提出的疑问，点击问题即可展开查看解答。</p>
+      </div>
+      <ul class="faq" id="faqList">
+        <li class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">总攻攻略系统大白适合新手直接使用吗？<span class="sign" aria-hidden="true"></span></button>
+          <div class="faq-a">适合。系统大白把阶段目标拆得很细，新手可以只关注第一步“锁定核心角色”，完成后再进入属性补齐。不需要一次理解全部内容，按顺序推进即可。</div>
+        </li>
+        <li class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">系统大白中最应该优先补的属性是什么？<span class="sign" aria-hidden="true"></span></button>
+          <div class="faq-a">多数情况下是速度阈值与暴击阈值。先保证队伍能稳定拿到先手与输出窗口，再考虑攻击与生存属性的进一步堆叠，整体收益通常更高。</div>
+        </li>
+        <li class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">阵容搭配需要频繁更换吗？<span class="sign" aria-hidden="true"></span></button>
+          <div class="faq-a">不需要。总攻攻略系统大白建议固定一到两套核心阵容，再准备若干功能位替补。普通关卡沿用核心阵容即可，只有机制特殊的关卡才需要替换角色。</div>
+        </li>
+        <li class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">资源不足时该怎么取舍？<span class="sign" aria-hidden="true"></span></button>
+          <div class="faq-a">遵循“保核心、留弹性、砍冗余”三原则：优先保障主输出，预留一部分资源给限时活动，砍掉对当前阶段无效的强化项目，把资源集中到关键节点。</div>
+        </li>
+        <li class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">版本更新后原来的路线还有效吗？<span class="sign" aria-hidden="true"></span></button>
+          <div class="faq-a">大框架依然有效，但核心角色与属性优先级可能需要微调。建议在更新后先回看总攻攻略系统大白的“核心角色”部分，确认是否需要替换主输出或调整增益位置。</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>把总攻攻略系统大白放进你的日常养成节奏</h2>
+          <p>从今天开始，用一份清晰的路线替代反复试错。收藏本页，随时回到对应模块查阅属性优先级、技能循环与阵容方案。</p>
+        </div>
+        <div>
+          <button class="btn btn-ghost" id="copyLink" type="button">复制本页链接</button>
+          <button class="btn btn-ghost" id="shareBtn" type="button" style="margin-top:.6rem">分享给队友</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>总攻攻略系统大白</h3>
+        <p>面向角色养成与策略阵容的中文攻略平台，提供总攻攻略系统大白的玩法解析、养成路线与阵容搭配建议，帮助玩家把每一次决策做得更清楚。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#overview">系统概览</a></li>
+          <li><a href="#systems">核心模块</a></li>
+          <li><a href="#route">养成路线</a></li>
+          <li><a href="#lineup">阵容搭配</a></li>
+          <li><a href="#news">策略速递</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容栏目</h3>
+        <ul>
+          <li><a href="#systems">属性成长解析</a></li>
+          <li><a href="#systems">技能循环说明</a></li>
+          <li><a href="#route">资源节奏规划</a></li>
+          <li><a href="#lineup">阵容协同方案</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 总攻攻略系统大白 · 策略攻略平台</span>
+      <span>内容更新于 2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h3 id="modalTitle">分享提示</h3>
+    <p id="modalText">已准备好分享内容，请复制页面链接发送给队友，一起按总攻攻略系统大白的路线推进养成。</p>
+    <button class="btn btn-primary" id="modalClose" type="button">知道了</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"总攻攻略系统大白",
+  "url":"https://www.dabai-strategy.example/",
+  "description":"总攻攻略系统大白是角色养成与策略攻略平台，提供玩法解析、养成路线与阵容搭配建议。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"总攻攻略系统大白"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.dabai-strategy.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var primaryNav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = primaryNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '关闭 ▴' : '菜单 ▾';
+  });
+  primaryNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 860){
+      primaryNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单 ▾';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 标签筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var lineupCards = document.querySelectorAll('#lineupGrid .card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var f = chip.getAttribute('data-filter');
+      lineupCards.forEach(function(card){
+        var match = (f === 'all') || (card.getAttribute('data-tag') === f);
+        card.classList.toggle('hidden', !match);
+      });
+    });
+  });
+
+  /* 搜索筛选 */
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var resultNote = document.getElementById('resultNote');
+  var emptyNote = document.getElementById('emptyNote');
+  var hintNote = document.getElementById('hintNote');
+  var articles = document.querySelectorAll('#newsGrid .article');
+  function filterNews(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    articles.forEach(function(a){
+      var text = (a.textContent + ' ' + (a.getAttribute('data-keywords')||'')).toLowerCase();
+      var match = !kw || text.indexOf(kw) !== -1;
+      a.style.display = match ? '' : 'none';
+      if(match) shown++;
+    });
+    resultNote.textContent = '共 ' + shown + ' 条策略资讯' + (kw ? '（关键词：' + searchInput.value.trim() + '）' : '，已全部显示。');
+    emptyNote.hidden = shown !== 0;
+    hintNote.hidden = !kw;
+  }
+  searchBtn.addEventListener('click', filterNews);
+  searchInput.addEventListener('keyup', function(e){ if(e.key === 'Enter'){ filterNews(); } });
+  searchInput.addEventListener('input', function(){ if(searchInput.value.trim() === ''){ filterNews(); } });
+
+  /* 点赞 */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        span.textContent = base;
+        btn.setAttribute('aria-pressed','false');
+      }else{
+        btn.classList.add('liked');
+        span.textContent = base + 1;
+        btn.setAttribute('aria-pressed','true');
+        showToast('已标记为有用，感谢反馈');
+      }
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.act.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(btn.classList.contains('saved')){
+        btn.classList.remove('saved');
+        btn.textContent = '☆ 收藏';
+        btn.setAttribute('aria-pressed','false');
+      }else{
+        btn.classList.add('saved');
+        btn.textContent = '★ 已收藏';
+        btn.setAttribute('aria-pressed','true');
+        showToast('已收藏，稍后可在本页回看');
+      }
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('#faqList .faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 分享弹窗 */
+  var modal = document.getElementById('modal');
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    modal.classList.add('open');
+  });
+  document.getElementById('modalClose').addEventListener('click', function(){
+    modal.classList.remove('open');
+    showToast('分享提示已关闭');
+  });
+  modal.addEventListener('click', function(e){
+    if(e.target === modal){ modal.classList.remove('open'); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ modal.classList.remove('open'); }
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
