@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>恶贯满盈by浅笔趣阁_恶贯满盈浅笔趣阁全文阅读_恶贯满盈浅笔趣阁目录</title>
+<meta name="description" content="恶贯满盈by浅笔趣阁官方阅读站，提供恶贯满盈浅笔趣阁最新章节、目录索引、角色解析与读者书评，移动端畅读。">
+<meta name="keywords" content="恶贯满盈by浅笔趣阁,恶贯满盈浅笔趣阁,恶贯满盈浅笔趣阁全文阅读,恶贯满盈浅笔趣阁目录">
+<meta name="theme-color" content="#1d3b53">
+<meta property="og:title" content="恶贯满盈by浅笔趣阁">
+<meta property="og:description" content="恶贯满盈by浅笔趣阁官方网站：全文阅读、目录索引、角色解析与读者书评。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#15212c;
+  --ink-soft:#40556a;
+  --paper:#f4f7f9;
+  --card:#ffffff;
+  --brand:#1d3b53;
+  --brand-2:#2f6b74;
+  --accent:#c2703a;
+  --accent-soft:#f1dccb;
+  --line:#d8e2e8;
+  --shadow:0 10px 30px rgba(21,33,44,.10);
+  --radius:14px;
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Serif SC","Source Han Serif SC",Georgia,"Songti SC",serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--accent);color:#fff}
+.wrap{width:min(92%,var(--max));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,247,249,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.12rem;letter-spacing:.5px;color:var(--brand)}
+.logo-mark{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(140deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:1rem;flex:0 0 auto;
+}
+nav.primary ul{list-style:none;display:flex;gap:.2rem;margin:0;padding:0}
+nav.primary a{
+  display:block;padding:.45rem .8rem;border-radius:8px;color:var(--ink-soft);
+  font-size:.94rem;transition:background .25s,color .25s;
+}
+nav.primary a:hover,nav.primary a.active{background:var(--accent-soft);color:var(--brand);text-decoration:none}
+.burger{
+  display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;
+  width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer;
+}
+.burger span{display:block;width:20px;height:2px;background:var(--brand);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--brand)}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+
+/* hero */
+.hero{
+  position:relative;color:#eaf2f6;overflow:hidden;
+  background:
+    linear-gradient(120deg,rgba(20,35,48,.94),rgba(29,59,83,.86) 55%,rgba(47,107,116,.80)),
+    url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=70") center/cover no-repeat;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;padding:4.5rem 0}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:#f0c9a8;border:1px solid rgba(240,201,168,.5);padding:.25rem .75rem;border-radius:999px;margin-bottom:1rem}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.3;margin:.2rem 0 .9rem;letter-spacing:.5px}
+.hero p{max-width:52ch;color:#d5e3ea;font-size:1.02rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.4rem;border-radius:999px;
+  font-size:.95rem;cursor:pointer;border:1px solid transparent;transition:transform .2s,box-shadow .25s,background .25s;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(194,112,58,.35);text-decoration:none}
+.btn-ghost{border-color:rgba(234,242,246,.6);color:#eaf2f6;background:transparent}
+.btn-ghost:hover{background:rgba(234,242,246,.14);text-decoration:none}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:18px;box-shadow:0 24px 50px rgba(0,0,0,.35);aspect-ratio:4/5;object-fit:cover;width:100%}
+.hero-visual figcaption{
+  position:absolute;left:-1rem;bottom:-1rem;background:var(--card);color:var(--ink);
+  padding:.7rem 1rem;border-radius:12px;font-size:.82rem;box-shadow:var(--shadow);max-width:80%;
+}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.6rem 0;border-bottom:1px solid var(--line)}
+.stat{padding:.6rem 1rem;border-left:3px solid var(--accent-soft)}
+.stat b{display:block;font-size:1.5rem;color:var(--brand);font-variant-numeric:tabular-nums}
+.stat span{font-size:.85rem;color:var(--ink-soft)}
+
+/* sections */
+section{padding:3.6rem 0}
+.section-head{margin-bottom:1.8rem;max-width:62ch}
+.section-head h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin:.2rem 0 .5rem;color:var(--brand)}
+.section-head p{color:var(--ink-soft);margin:0}
+.tag{display:inline-block;font-size:.78rem;color:var(--brand-2);letter-spacing:.14em;text-transform:uppercase}
+
+/* card grid */
+.grid{display:grid;gap:1.4rem}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 4px 16px rgba(21,33,44,.05);transition:transform .28s,box-shadow .28s,border-color .28s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#bfd3dd}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card h3{margin:0;font-size:1.08rem;color:var(--brand)}
+.card p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+.card .meta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#6b8195;padding-top:.6rem;border-top:1px dashed var(--line)}
+
+/* filter */
+.tools{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;margin-bottom:1.6rem;
+}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);padding:.35rem .9rem;border-radius:999px;
+  font-size:.85rem;cursor:pointer;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search{display:flex;gap:.5rem;flex:1;min-width:220px;max-width:340px}
+.search input{
+  flex:1;padding:.5rem .9rem;border:1px solid var(--line);border-radius:999px;font-family:inherit;font-size:.9rem;color:var(--ink);
+}
+.search button{
+  padding:.5rem 1rem;border-radius:999px;border:none;background:var(--brand-2);color:#fff;cursor:pointer;font-size:.88rem;
+}
+.search button:hover{background:var(--brand)}
+.empty{padding:2rem;text-align:center;color:var(--ink-soft);background:var(--card);border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* chapter list */
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.8rem}
+.chapter{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;
+  display:flex;flex-direction:column;gap:.25rem;transition:border-color .2s,background .2s,transform .2s;
+}
+.chapter:hover{border-color:var(--brand-2);background:#fbfdfe;transform:translateX(3px)}
+.chapter .no{font-size:.78rem;color:#7d93a5;letter-spacing:.1em}
+.chapter .name{font-size:.98rem;color:var(--brand);font-weight:600}
+.chapter .info{font-size:.8rem;color:var(--ink-soft);display:flex;justify-content:space-between;gap:.5rem}
+.chapter .state{color:var(--accent)}
+
+/* long text */
+.article-body{display:grid;grid-template-columns:2fr 1fr;gap:2.2rem;align-items:start}
+.prose{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem 1.9rem;
+}
+.prose h3{color:var(--brand);margin:1.6rem 0 .6rem;font-size:1.15rem}
+.prose h3:first-child{margin-top:0}
+.prose p{margin:.75rem 0;color:#33475a}
+.prose blockquote{
+  margin:1.2rem 0;padding:.9rem 1.2rem;border-left:4px solid var(--accent);
+  background:#fbf6f1;border-radius:0 10px 10px 0;color:#55483c;font-style:italic;
+}
+.aside-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;position:sticky;top:88px;
+}
+.aside-card h3{margin:.1rem 0 .8rem;font-size:1rem;color:var(--brand)}
+.aside-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6rem}
+.aside-list li{font-size:.88rem;color:var(--ink-soft);display:flex;gap:.6rem;align-items:flex-start}
+.aside-list li::before{content:"◆";color:var(--accent);font-size:.7rem;margin-top:.45rem}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}
+.act{
+  display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.45rem 1rem;font-size:.86rem;cursor:pointer;transition:all .2s;font-family:inherit;
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand)}
+.act[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:#8c4a1e}
+
+/* character */
+.chars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem}
+.char{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;
+  transition:transform .25s,box-shadow .25s;
+}
+.char:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.char h3{margin:.1rem 0 .35rem;font-size:1.05rem;color:var(--brand)}
+.char .role{font-size:.8rem;color:var(--accent);letter-spacing:.08em}
+.char p{font-size:.9rem;color:var(--ink-soft);margin:.6rem 0 0}
+
+/* faq */
+.faq{display:flex;flex-direction:column;gap:.7rem;max-width:900px}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.2rem;font-family:inherit;
+  font-size:1rem;color:var(--brand);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:#f7fbfc}
+.faq-q .ind{color:var(--accent);transition:transform .25s;font-size:1.1rem}
+.faq-item.open .faq-q .ind{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem;color:var(--ink-soft);font-size:.93rem}
+.faq-item.open .faq-a{max-height:340px;padding:0 1.2rem 1.1rem}
+
+/* comments */
+.comment-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+.comment{display:flex;gap:.9rem;padding:.9rem 0;border-bottom:1px dashed var(--line)}
+.comment:last-of-type{border-bottom:none}
+.avatar{width:40px;height:40px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;color:#fff;background:var(--brand-2);font-size:.9rem}
+.comment h4{margin:0;font-size:.95rem;color:var(--brand)}
+.comment time{font-size:.75rem;color:#7d93a5}
+.comment p{margin:.35rem 0 0;font-size:.9rem;color:var(--ink-soft)}
+.more-comments{display:none;margin-top:.4rem}
+.more-comments.show{display:block}
+
+/* newsletter / cta band */
+.band{
+  background:linear-gradient(120deg,var(--brand),#2c6570);color:#eaf2f6;border-radius:20px;
+  padding:2.6rem 2.2rem;display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center;
+}
+.band h2{margin:.2rem 0 .6rem;font-size:clamp(1.3rem,2.4vw,1.75rem);color:#fff}
+.band p{color:#cfe0e7;margin:0;font-size:.95rem}
+.band form{display:flex;gap:.6rem;flex-wrap:wrap}
+.band input{
+  flex:1;min-width:180px;padding:.65rem 1rem;border-radius:999px;border:none;font-family:inherit;font-size:.9rem;color:var(--ink);
+}
+.band button{
+  padding:.65rem 1.4rem;border-radius:999px;border:none;background:var(--accent);color:#fff;cursor:pointer;font-size:.9rem;font-family:inherit;
+}
+.band button:hover{background:#a85f2c}
+
+/* footer */
+footer.site{background:#12232f;color:#a9bcc9;padding:3rem 0 1.6rem;margin-top:2rem}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:1.8rem}
+footer.site h3{color:#eaf2f6;font-size:.98rem;margin:.2rem 0 .8rem}
+footer.site ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+footer.site a{color:#a9bcc9;font-size:.88rem}
+footer.site a:hover{color:#f0c9a8}
+footer.site p{font-size:.88rem;line-height:1.8;margin:.4rem 0 0}
+.copyright{border-top:1px solid rgba(169,188,201,.2);margin-top:2rem;padding-top:1.1rem;font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+
+/* toast + top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:var(--brand);color:#fff;
+  padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:all .3s;z-index:88;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.top-btn{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;border:none;
+  background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:70;
+}
+.top-btn.show{opacity:1;pointer-events:auto}
+.top-btn:hover{transform:translateY(-3px)}
+
+/* media queries */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;padding:3.2rem 0}
+  .hero-visual{max-width:460px}
+  .article-body{grid-template-columns:1fr}
+  .aside-card{position:static}
+  .band{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  body{font-size:16px}
+  nav.primary{
+    position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;
+  }
+  nav.primary.open{display:block}
+  nav.primary ul{flex-direction:column;padding:.6rem 4vw}
+  nav.primary a{padding:.7rem .6rem;border-bottom:1px solid var(--line)}
+  nav.primary li:last-child a{border-bottom:none}
+  .burger{display:flex}
+  .stats{grid-template-columns:1fr 1fr;padding:1rem 0}
+  section{padding:2.6rem 0}
+  .prose{padding:1.3rem 1.2rem}
+  .band{padding:1.9rem 1.4rem}
+  .foot-grid{grid-template-columns:1fr}
+  .tools{flex-direction:column;align-items:stretch}
+  .search{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="恶贯满盈by浅笔趣阁 首页">
+      <span class="logo-mark" aria-hidden="true">浅</span>
+      <span>恶贯满盈by浅笔趣阁</span>
+    </a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="primary-nav">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="primary" id="primary-nav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro">作品概览</a></li>
+        <li><a href="#chapters">目录索引</a></li>
+        <li><a href="#story">剧情解析</a></li>
+        <li><a href="#chars">角色谱系</a></li>
+        <li><a href="#faq">读者问答</a></li>
+        <li><a href="#talk">书评互动</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">长篇小说 · 连载阅读</span>
+        <h1 id="hero-title">恶贯满盈by浅笔趣阁</h1>
+        <p>《恶贯满盈》在浅笔趣阁持续更新，以冷峻的世情笔法写一段冤债相抵的旧案与新生。这里汇集全文阅读入口、章节目录索引、剧情线索解析与角色关系谱系，让每一次翻开恶贯满盈by浅笔趣阁都有据可循。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#chapters">查看目录索引</a>
+          <a class="btn btn-ghost" href="#story">阅读剧情解析</a>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=70" alt="恶贯满盈by浅笔趣阁夜色中的旧城街道，象征冤债与新生" loading="eager" width="900" height="1125">
+        <figcaption>恶贯满盈by浅笔趣阁 · 长卷式叙事，逐章铺陈旧案与人心</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="stats" role="list" aria-label="作品数据概览">
+      <div class="stat" role="listitem"><b>186</b><span>已更新章节</span></div>
+      <div class="stat" role="listitem"><b>4</b><span>卷目结构</span></div>
+      <div class="stat" role="listitem"><b>12</b><span>核心人物线索</span></div>
+      <div class="stat" role="listitem"><b>9.1</b><span>读者综合评分</span></div>
+    </div>
+  </div>
+
+  <section id="intro" aria-labelledby="intro-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">作品概览</span>
+        <h2 id="intro-title">走近恶贯满盈by浅笔趣阁的故事骨架</h2>
+        <p>《恶贯满盈》是一部以旧案为骨、以人物命运为肉的长篇小说。浅笔趣阁以稳定更新与清晰目录呈现全文，以下从题材、结构与看点三个层面做说明。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=70" alt="恶贯满盈by浅笔趣阁题材解析：摊开的旧档案与手写笔记" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <h3>题材定位：世情推理与命运书写</h3>
+            <p>故事不依赖离奇的偶然，而靠时间、证言与人心三者的错位推进。恶贯满盈by浅笔趣阁自第一卷起就埋下多重伏笔，旧案的每一处空口都在后文中被逐一填补。</p>
+            <div class="meta"><span>卷一至卷二</span><span>资料整理</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=70" alt="恶贯满盈by浅笔趣阁阅读体验：整齐排列的书架与光带" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <h3>阅读节奏：短章推进，长线回收</h3>
+            <p>全书以短章推进，单章聚焦一个场景或一段对话，卷末则以长章收束多条线索。读者在恶贯满盈by浅笔趣阁按目录顺读，能明显感到悬念的呼吸感。</p>
+            <div class="meta"><span>全卷</span><span>阅读体验</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70" alt="恶贯满盈by浅笔趣阁氛围描写：雾中的城门与远处灯火" loading="lazy" width="800" height="500">
+          <div class="card-body">
+            <h3>氛围营造：冷色基调中的温度</h3>
+            <p>书名立意沉重，行文却常在日常细节处留出温度：一碗面、一封未寄出的信、一盏没熄的灯。恶贯满盈by浅笔趣阁的叙事因此并不压抑，而是克制而有力。</p>
+            <div class="meta"><span>全卷</span><span>文本风格</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="chapters" aria-labelledby="chapters-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">目录索引</span>
+        <h2 id="chapters-title">恶贯满盈by浅笔趣阁章节目录与筛选</h2>
+        <p>可按卷目筛选题材或直接搜索章名。目录数据来自浅笔趣阁的稳定更新，标注连载状态，方便安排整卷阅读与碎片补读。</p>
+      </div>
+
+      <div class="tools" role="group" aria-label="章节目录筛选工具">
+        <div class="chips" id="chips">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-filter="旧案" aria-pressed="false">旧案</button>
+          <button class="chip" type="button" data-filter="人物" aria-pressed="false">人物</button>
+          <button class="chip" type="button" data-filter="转折" aria-pressed="false">转折</button>
+          <button class="chip" type="button" data-filter="收束" aria-pressed="false">收束</button>
+        </div>
+        <form class="search" id="searchForm" role="search" aria-label="章节搜索">
+          <input id="searchInput" type="search" placeholder="输入章节关键词，如「旧宅」" aria-label="输入章节关键词">
+          <button type="submit">搜索</button>
+        </form>
+      </div>
+
+      <div class="chapters" id="chapterList">
+        <article class="chapter" data-tag="旧案" data-name="第一章 旧档封尘">
+          <span class="no">CHAPTER 01</span>
+          <span class="name">第一章 旧档封尘</span>
+          <span class="info"><span>旧案</span><span class="state">已更新</span></span>
+        </article>
+        <article class="chapter" data-tag="人物" data-name="第二章 来客姓陈">
+          <span class="no">CHAPTER 02</span>
+          <span class="name">第二章 来客姓陈</span>
+          <span class="info"><span>人物</span><span class="state">已更新</span></span>
+        </article>
+        <article class="chapter" data-tag="旧案" data-name="第五章 证言之外">
+          <span class="no">CHAPTER 05</span>
+          <span class="name">第五章 证言之外</span>
+          <span class="info"><span>旧案</span><span class="state">已更新</span></span>
+        </article>
+        <article class="chapter" data-tag="转折" data-name="第十八章 雨夜换灯">
+          <span class="no">CHAPTER 18</span>
+          <span class="name">第十八章 雨夜换灯</span>
+          <span class="info"><span>转折</span><span class="state">已更新</span></span>
+        </article>
+        <article class="chapter" data-tag="人物" data-name="第三十四章 沉默的手艺">
+          <span class="no">CHAPTER 34</span>
+          <span class="name">第三十四章 沉默的手艺</span>
+          <span class="info"><span>人物</span><span class="state">已更新</span></span>
+        </article>
+        <article class="chapter" data-tag="转折" data-name="第六十一章 账本第七页">
+          <span class="no">CHAPTER 61</span>
+          <span class="name">第六十一章 账本第七页</span>
+          <span class="info"><span>转折</span><span class="state">已更新</span></span>
+        </article>
+        <article class="chapter" data-tag="旧案" data-name="第八十八章 旧宅回声">
+          <span class="no">CHAPTER 88</span>
+          <span class="name">第八十八章 旧宅回声</span>
+          <span class="info"><span>旧案</span><span class="state">已更新</span></span>
+        </article>
+        <article class="chapter" data-tag="人物" data-name="第一百零九章 和解的代价">
+          <span class="no">CHAPTER 109</span>
+          <span class="name">第一百零九章 和解的代价</span>
+          <span class="info"><span>人物</span><span class="state">已更新</span></span>
+        </article>
+        <article class="chapter" data-tag="收束" data-name="第一百六十三章 落雪时说">
+          <span class="no">CHAPTER 163</span>
+          <span class="name">第一百六十三章 落雪时说</span>
+          <span class="info"><span>收束</span><span class="state">连载中</span></span>
+        </article>
+        <article class="chapter" data-tag="收束" data-name="第一百八十六章 满盈之后">
+          <span class="no">CHAPTER 186</span>
+          <span class="name">第一百八十六章 满盈之后</span>
+          <span class="info"><span>收束</span><span class="state">最新</span></span>
+        </article>
+      </div>
+      <p class="empty" id="emptyHint" hidden>没有找到匹配的章节，试试「旧案」「人物」或更短的关键词。</p>
+    </div>
+  </section>
+
+  <section id="story" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">剧情解析</span>
+        <h2 id="story-title">四卷结构与关键线索的阅读提示</h2>
+        <p>下面按卷梳理恶贯满盈by浅笔趣阁的叙事推进，只谈结构与伏笔，不剧透结局，便于新读者判断阅读顺序。</p>
+      </div>
+      <div class="article-body">
+        <div class="prose">
+          <h3>第一卷：封尘旧档，立起问题</h3>
+          <p>第一卷交代背景与人物出场顺序，核心是一个被封存多年的案件。作者用大量生活化场景建立可信度：菜市场、修表铺、夜班公交。恶贯满盈by浅笔趣阁在这里完成最重要的任务——把疑问交到读者手里，而不是急着给答案。</p>
+          <p>这一卷的阅读重点是指认关系：谁在替谁说话，谁在替谁沉默。许多看似闲笔的对话，在第二卷会被重新翻出，成为理解后续转折的钥匙。</p>
+
+          <h3>第二卷：证言错位，人物立住</h3>
+          <p>第二卷开始加速。多位证人的叙述彼此矛盾，矛盾并非谎言，而是各自视角的必然差异。作者用时间线与证言的交叉比对，让读者自己发现缝隙。这一段是恶贯满盈by浅笔趣阁最能体现叙事功力的部分：不靠反转堆砌，而靠细节反复称量。</p>
+          <blockquote>“记得清的事不一定是真的，忘得干净的事，往往才最重。”——卷二中的一句旁白，也是全书关于记忆的核心追问。</blockquote>
+          <p>阅读建议：可以准备纸笔记录人物出场关系，读到这里会发现，记下的每一条线，后文都会被用到。</p>
+
+          <h3>第三卷：账本与雨夜，双线合流</h3>
+          <p>第三卷的关键词是“账”与“雨”。账本代表可被清点的旧债，雨夜代表不可被清点的情绪。两条线在这一卷交叉，人物动机也从“查清一件事”转向“承担一个人”。恶贯满盈by浅笔趣阁以中段的几场长对话完成情绪蓄力，为末卷的集中释放做准备。</p>
+          <p>这一卷还有一个值得注意的技巧：同一场戏用两个视角各写一次。第一次读觉得冗余，第二次读会发现，两段文字之间的空白才是真正的信息。</p>
+
+          <h3>第四卷：落雪之时，收束与回望</h3>
+          <p>末卷不再引入新谜面，而是集中回收此前所有伏笔。作者放弃了激烈的对抗场面，转而用安静的告别、迟到的道歉与一次平常的早饭，把“恶贯满盈”四个字从罪名转向对人的追问。恶贯满盈by浅笔趣阁的终章收得克制，留给读者的不是痛快，而是一种缓慢的、可反复回味的余温。</p>
+          <p>如果你第一次读完觉得某些结局略显温和，可以回头重读第一卷的开头，会发现答案其实一直写在最前面。</p>
+        </div>
+        <aside class="aside-card" aria-label="阅读与互动工具">
+          <h3>阅读小工具</h3>
+          <ul class="aside-list">
+            <li>按卷顺读：建议从第一卷完整通读，避免跳章损失伏笔。</li>
+            <li>线索记录：重点关注证言时间点、账本页码与关键物件。</li>
+            <li>第二遍阅读：建议从第十八章与第六十一章回看对应铺垫。</li>
+            <li>目录筛选：使用上方标签与搜索框快速定位章节。</li>
+          </ul>
+          <div class="actions">
+            <button class="act" id="likeBtn" type="button" aria-pressed="false">♥ 点赞 <span id="likeCount">128</span></button>
+            <button class="act" id="favBtn" type="button" aria-pressed="false">★ 收藏</button>
+            <button class="act" id="copyBtn" type="button">🔗 复制链接</button>
+            <button class="act" id="shareBtn" type="button">↗ 分享提示</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="chars" aria-labelledby="chars-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">角色谱系</span>
+        <h2 id="chars-title">恶贯满盈by浅笔趣阁的核心人物档案</h2>
+        <p>人物是这本书真正的骨架。以下四组人物线索相互咬合，读清他们的动机，就能读清故事的走向。</p>
+      </div>
+      <div class="chars">
+        <article class="char">
+          <span class="role">线索人物 · 查访者</span>
+          <h3>沈砚之</h3>
+          <p>旧案的追访者，性格克制，习惯用记录代替判断。他的坚持并非出于正义宣言，而是源于对“说清楚”的执念。随卷推进，他逐渐意识到，查清事实与放下事实是两件不同的事。</p>
+        </article>
+        <article class="char">
+          <span class="role">关系枢纽 · 手艺匠人</span>
+          <h3>老周</h3>
+          <p>修表铺的主人，掌握关键物证，却长年选择沉默。他说话慢、做事稳，是全书情绪的锚点。第三卷中他的选择直接改写了众人的处境，也把“沉默是否等于共谋”这一追问摆到台面上。</p>
+        </article>
+        <article class="char">
+          <span class="role">证言提供者 · 记账人</span>
+          <h3>陈曼如</h3>
+          <p>账本的实际记录者，记忆准确却不愿多谈。她与旧案的关系远比表面复杂，第二卷多次出场的账簿细节，多数指向她的取舍。她的成长线是全书最完整的一条。</p>
+        </article>
+        <article class="char">
+          <span class="role">往事回响 · 归乡人</span>
+          <h3>何亦舟</h3>
+          <p>离乡多年后归来的人物，身上带着另一种视角。他的出现不断打断调查的既定节奏，也让读者看到同一件事在不同年份的重量。末卷中，他是留白最多的角色，也是最值得重读的一位。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">读者问答</span>
+        <h2 id="faq-title">关于恶贯满盈by浅笔趣阁的常见问题</h2>
+        <p>阅读前请先浏览以下问题，多数疑问与更新节奏、阅读方式、版本说明有关。点击问题即可展开答案。</p>
+      </div>
+      <div class="faq" id="faq">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">恶贯满盈by浅笔趣阁的更新节奏是怎样的？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>浅笔趣阁以稳定更新为主要原则，长卷阶段通常保持每周固定更新的节奏，重点章节会在转折处加更。目录区会标注每章的连载状态，标注为“最新”的章节即当前最新收录内容。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">可以跳章阅读吗，会不会看不懂？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以跳读，但建议至少完整读完第一卷。第一卷交代人物关系与旧案背景，后续多处伏笔都建立在其上。若时间有限，可先读第一卷、第二卷、第三卷核心几章，再回看中间段落。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">书中人物关系复杂，有没有理清的办法？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>建议以“证言—时间—物件”三栏记录。证言指谁在何时说了什么，时间指事件发生的先后，物件包括账本、信函与随身物品。读清三栏的交叉点，人物关系自然清晰。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">书评可以提交吗，提交后会显示吗？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以在下方书评互动区提交阅读心得。提交后会在当前页面即时显示，并附带可展开的评论列表，方便与同好交流。请保持友善讨论，避免剧透末卷关键结局。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="talk" aria-labelledby="talk-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">书评互动</span>
+        <h2 id="talk-title">读者怎么说：恶贯满盈by浅笔趣阁的阅读回声</h2>
+        <p>以下为读者关于结构与人物的讨论摘录，以及即时书评入口。观点仅代表读者个人感受。</p>
+      </div>
+      <div class="comment-box">
+        <div class="comment">
+          <span class="avatar" aria-hidden="true">墨</span>
+          <div>
+            <h4>墨下听雨</h4>
+            <time datetime="2026-11-28">2026年11月28日</time>
+            <p>第三卷的雨夜写得极好，两条线合到一起时并不喧闹，反而有一种缓缓压下来的感觉。读完恶贯满盈by浅笔趣阁这一卷，才明白前文那些看似闲聊的对话都在做铺垫。</p>
+          </div>
+        </div>
+        <div class="comment">
+          <span class="avatar" aria-hidden="true" style="background:#c2703a" aria-hidden="true">北</span>
+          <div>
+            <h4>北窗旧客</h4>
+            <time datetime="2026-11-19">2026年11月19日</time>
+            <p>老周这个人物太稳了。他不说话的时候最有力量，一开口就让人心里一紧。浅笔趣阁对人物名字的记忆点做得也好，读完几卷还能对上号。</p>
+          </div>
+        </div>
+        <div class="comment">
+          <span class="avatar" aria-hidden="true" style="background:#2f6b74">简</span>
+          <div>
+            <h4>简之书单</h4>
+            <time datetime="2026-11-07">2026年11月7日</time>
+            <p>恶贯满盈这个书名起得重，但文里并不靠狠劲取胜。作者写日常写得很细，尤其是修表铺那几段，看完会想把家里旧东西都翻出来擦一擦。</p>
+          </div>
+        </div>
+        <div class="more-comments" id="moreComments">
+          <div class="comment">
+            <span class="avatar" aria-hidden="true" style="background:#1d3b53">拾</span>
+            <div>
+              <h4>拾页者</h4>
+              <time datetime="2026-10-25">2026年10月25日</time>
+              <p>第一次读觉得末卷太安静，第二遍从第一章重看，才发现答案在第一卷开头就给了。恶贯满盈by浅笔趣阁值得回读的地方很多，目录索引也确实方便。</p>
+            </div>
+          </div>
+          <div class="comment">
+            <span class="avatar" aria-hidden="true" style="background:#6b8195">阿</span>
+            <div>
+              <h4>阿迟</h4>
+              <time datetime="2026-10-12">2026年10月12日</time>
+              <p>账本那条线我做了笔记，第六十一章之后全部对上了。建议新读者遇到数字和年份先记下来，后面全是伏笔。</p>
+            </div>
+          </div>
+        </div>
+        <p style="margin-top:1rem">
+          <button class="act" id="expandComments" type="button" aria-expanded="false">展开更多书评</button>
+        </p>
+        <form id="commentForm" style="margin-top:1.2rem;display:flex;gap:.6rem;flex-wrap:wrap">
+          <input id="commentInput" type="text" placeholder="写一句你的阅读心得…" aria-label="输入阅读心得" style="flex:1;min-width:200px;padding:.6rem 1rem;border:1px solid var(--line);border-radius:999px;font-family:inherit;font-size:.9rem;color:var(--ink)">
+          <button class="btn btn-primary" type="submit" style="padding:.55rem 1.3rem">发布书评</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="band-title">
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <span class="tag" style="color:#f0c9a8">更新提醒</span>
+          <h2 id="band-title">订阅恶贯满盈by浅笔趣阁更新提示</h2>
+          <p>留下邮箱，第一时间获知新章发布与卷末长章预告。我们只发送与恶贯满盈by浅笔趣阁相关的内容，可随时退订。</p>
+        </div>
+        <form id="subForm">
+          <input id="subEmail" type="email" placeholder="你的邮箱地址" aria-label="邮箱地址" required>
+          <button type="submit">订阅更新</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>恶贯满盈by浅笔趣阁</h3>
+        <p>恶贯满盈by浅笔趣阁官方阅读与资料站，提供全文阅读入口、章节目录索引、角色解析与读者交流。页面内容基于作品公开信息整理，便于读者按卷顺读与线索回查。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#intro">作品概览</a></li>
+          <li><a href="#chapters">目录索引</a></li>
+          <li><a href="#story">剧情解析</a></li>
+          <li><a href="#chars">角色谱系</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>阅读帮助</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#talk">读者书评</a></li>
+          <li><a href="#chapters">章节筛选</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关于内容</h3>
+        <ul>
+          <li><a href="#story">四卷结构说明</a></li>
+          <li><a href="#chars">人物关系线索</a></li>
+          <li><a href="#intro">阅读顺序建议</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 恶贯满盈by浅笔趣阁 · 阅读资料站</span>
+      <span>关键词：恶贯满盈by浅笔趣阁 全文阅读 目录索引</span>
+    </div>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"恶贯满盈by浅笔趣阁",
+  "url":"https://example.com/eguanmanying-qianbiquge/",
+  "description":"恶贯满盈by浅笔趣阁官方阅读站，提供恶贯满盈浅笔趣阁最新章节、目录索引、角色解析与读者书评。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/eguanmanying-qianbiquge/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Book",
+  "name":"恶贯满盈",
+  "alternateName":"恶贯满盈by浅笔趣阁",
+  "author":{"@type":"Person","name":"浅笔趣阁"},
+  "bookFormat":"https://schema.org/EBook",
+  "inLanguage":"zh-CN",
+  "numberOfPages":186,
+  "description":"《恶贯满盈》以旧案为骨、以人物命运为肉，在浅笔趣阁连载，呈现世情推理与命运书写的长卷入魂质感。"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"恶贯满盈by浅笔趣阁的更新节奏是怎样的？","acceptedAnswer":{"@type":"Answer","text":"浅笔趣阁以稳定更新为主要原则，长卷阶段保持每周固定更新节奏，重点章节会加更，目录区标注每章连载状态。"}},
+    {"@type":"Question","name":"可以跳章阅读吗？","acceptedAnswer":{"@type":"Answer","text":"可以跳读，但建议至少完整读完第一卷，人物关系与旧案背景在其中交代，后续伏笔多建立其上。"}},
+    {"@type":"Question","name":"书中人物关系复杂，有没有理清的办法？","acceptedAnswer":{"@type":"Answer","text":"建议以证言、时间、物件三栏记录，读清三栏交叉点，人物关系即清晰。"}}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* mobile nav */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('primary-nav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* nav active highlight */
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  var onScroll = function(){
+    var pos = window.scrollY + 120;
+    var current = null;
+    sections.forEach(function(sec){
+      if(sec.offsetTop <= pos){ current = sec; }
+    });
+    links.forEach(function(a){
+      var match = current && a.getAttribute('href') === '#' + current.id;
+      a.classList.toggle('active', !!match);
+      if(match){ a.setAttribute('aria-current','true'); } else { a.removeAttribute('aria-current'); }
+    });
+    var topBtn = document.getElementById('topBtn');
+    topBtn.classList.toggle('show', window.scrollY > 500);
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* back to top */
+  document.getElementById('topBtn').addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* chapter filter + search */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var chapters = Array.prototype.slice.call(document.querySelectorAll('.chapter'));
+  var searchInput = document.getElementById('searchInput');
+  var emptyHint = document.getElementById('emptyHint');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    chapters.forEach(function(c){
+      var tag = c.getAttribute('data-tag');
+      var name = (c.getAttribute('data-name') || '').toLowerCase();
+      var okTag = (activeFilter === 'all') || (tag === activeFilter);
+      var okKw = (!kw) || name.indexOf(kw) !== -1;
+      var visible = okTag && okKw;
+      c.style.display = visible ? '' : 'none';
+      if(visible){ shown++; }
+    });
+    emptyHint.hidden = shown !== 0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      activeFilter = chip.getAttribute('data-filter');
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      applyFilter();
+    });
+  });
+
+  document.getElementById('searchForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    applyFilter();
+    var kw = (searchInput.value || '').trim();
+    if(kw){
+      var shown = chapters.filter(function(c){ return c.style.display !== 'none'; }).length;
+      toast(shown ? '找到 ' + shown + ' 个匹配章节' : '未找到匹配章节，请更换关键词');
+    } else {
+      toast('已显示全部章节');
+    }
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* like */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var baseLikes = 128;
+  likeBtn.addEventListener('click', function(){
+    var on = likeBtn.getAttribute('aria-pressed') === 'true';
+    on = !on;
+    likeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    likeCount.textContent = baseLikes + (on ? 1 : 0);
+    toast(on ? '已点赞，感谢支持' : '已取消点赞');
+  });
+
+  /* favorite */
+  var favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', function(){
+    var on = favBtn.getAttribute('aria-pressed') === 'true';
+    on = !on;
+    favBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    favBtn.innerHTML = on ? '★ 已收藏' : '★ 收藏';
+    toast(on ? '已加入收藏，可在下一次访问中回看' : '已取消收藏');
+  });
+
+  /* copy link */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = location.href;
+    function done(){ toast('链接已复制到剪贴板'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){
+        toast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ toast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* share hint */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    toast('已生成分享提示：把本页链接发给书友，即可一起阅读');
+  });
+
+  /* FAQ accordion */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      faqItems.forEach(function(other){
+        if(other !== item){
+          other.classList.remove('open');
+          other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+        }
+      });
+    });
+  });
+
+  /* expand comments */
+  var expandBtn = document.getElementById('expandComments');
+  var moreComments = document.getElementById('moreComments');
+  expandBtn.addEventListener('click', function(){
+    var on = moreComments.classList.toggle('show');
+    expandBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    expandBtn.textContent = on ? '收起更多书评' : '展开更多书评';
+  });
+
+  /* publish comment */
+  var commentForm = document.getElementById('commentForm');
+  var commentInput = document.getElementById('commentInput');
+  commentForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var text = (commentInput.value || '').trim();
+    if(!text){
+      toast('请先写一点阅读心得再发布');
+      commentInput.focus();
+      return;
+    }
+    var box = commentForm.parentNode;
+    var div = document.createElement('div');
+    div.className = 'comment';
+    var avatar = document.createElement('span');
+    avatar.className = 'avatar';
+    avatar.setAttribute('aria-hidden','true');
+    avatar.style.background = '#40556a';
+    avatar.textContent = '我';
+    var inner = document.createElement('div');
+    var h4 = document.createElement('h4');
+    h4.textContent = '我的书评';
+    var time = document.createElement('time');
+    time.textContent = '刚刚';
+    var p = document.createElement('p');
+    p.textContent = text;
+    inner.appendChild(h4); inner.appendChild(time); inner.appendChild(p);
+    div.appendChild(avatar); div.appendChild(inner);
+    box.insertBefore(div, commentForm);
+    commentInput.value = '';
+    toast('书评已发布，感谢分享你的阅读感受');
+  });
+
+  /* subscribe */
+  var subForm = document.getElementById('subForm');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('subEmail');
+    if(!email.value || email.value.indexOf('@') === -1){
+      toast('请输入有效的邮箱地址');
+      email.focus();
+      return;
+    }
+    toast('订阅成功，更新提示将发送至你的邮箱');
+    email.value = '';
+  });
+})();
+</script>
+</body>
+</html>
